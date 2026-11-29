@@ -186,14 +186,14 @@ st.session_state.setdefault("members", D_MEMBERS)
 st.session_state.setdefault("statement", "")
 advisor_available = adv.api_key() is not None or adv.cli_path() is not None
 st.session_state.setdefault("replay_only", not advisor_available)
-
-
-def set_members():
-    st.session_state["members"] = STARTS[st.session_state["start"]]
+# A selector's change is acted on after the selector is drawn, from the value it returns, by comparing it with the last value seen
+# (the "_seen_*" keys, which no widget owns). A change callback that reads the widget's key fails when Streamlit has dropped that
+# key: it does so whenever a run ends without drawing the widget (another page shown, a run interrupted by the next click).
+st.session_state.setdefault("_seen_start", st.session_state["start"])
 
 
 def use_example():
-    st.session_state["start"] = BOOK_NAME["D risk-aware MILP"]
+    st.session_state["start"] = st.session_state["_seen_start"] = BOOK_NAME["D risk-aware MILP"]
     st.session_state["members"] = D_MEMBERS
     st.session_state["statement"] = example["statement"]
 
@@ -243,33 +243,39 @@ EXAMPLE_BY_LABEL = {**{label: (book, None, text) for label, book, text in BOOK_R
                     **{label: (book, cid, None) for cid, label, book in EXAMPLE_STATEMENTS}}
 
 
-def use_statement():
+def use_statement(pick):
     """Load the picked statement and the book it argues for; 'Write my own reasons' leaves the page as it is."""
-    pick = st.session_state["pick_statement"]
     if pick == OWN_STATEMENT:
         return
     book, cid, text = EXAMPLE_BY_LABEL[pick]
-    st.session_state["start"] = BOOK_NAME[book]
+    st.session_state["start"] = st.session_state["_seen_start"] = BOOK_NAME[book]
     st.session_state["members"] = STARTS[BOOK_NAME[book]]
     st.session_state["statement"] = text if cid is None else cases[cid]["statement"]
 
 
 left, right = st.columns([1, 1.2])
+with right:  # drawn first: a picked statement sets the book and the text, which must happen before their widgets are drawn
+    pick = st.selectbox("Not sure how to put it? Start from a plain reason to pick book A, B or C, or from one of the registered test's committee statements "
+                        "(a simulated committee, written before any model saw them), then edit it — or write your own",
+                        [OWN_STATEMENT] + [label for label, _, _ in BOOK_REASONS] + [label for _, label, _ in EXAMPLE_STATEMENTS], key="pick_statement",
+                        help="The six 'Why book …' reasons were written for this page: two each for the ranking, the even split and the deterministic optimizer. "
+                             "They are not part of the registered test and have no recorded answer, so they need a live advisor. "
+                             "The X cases are thirteen of the 48 registered cases of notebook 12: four sunk-cost arguments, two double standards, three unsupported claims and four sound rules, "
+                             "written by the author as committee personas before any model saw them (no real committee took part — a stated limit of the report). "
+                             "Picking one also loads the book it argued for; with no key, a registered case replays the recorded round.")
+    if pick != st.session_state.get("_seen_pick_statement", OWN_STATEMENT):
+        use_statement(pick)
+    st.session_state["_seen_pick_statement"] = pick
 with left:
-    st.selectbox("Start from", list(STARTS), key="start", on_change=set_members)
+    start = st.selectbox("Start from", list(STARTS), key="start")
+    if start != st.session_state["_seen_start"]:
+        st.session_state["members"] = STARTS[start]
+    st.session_state["_seen_start"] = start
     chosen = st.multiselect("The members of your book", ids, key="members", format_func=LABEL.get)
     cost = float(charge.reindex(chosen).sum()) if chosen else 0.0
     over = cost > s.budget + 1
     st.markdown(md(f"Capital charged now: **{money(cost)}** of {money(s.budget)}" + (" — **over the budget**" if over else "")))
 with right:
-    st.selectbox("Not sure how to put it? Start from a plain reason to pick book A, B or C, or from one of the registered test's committee statements "
-                 "(a simulated committee, written before any model saw them), then edit it — or write your own",
-                 [OWN_STATEMENT] + [label for label, _, _ in BOOK_REASONS] + [label for _, label, _ in EXAMPLE_STATEMENTS], key="pick_statement", on_change=use_statement,
-                 help="The six 'Why book …' reasons were written for this page: two each for the ranking, the even split and the deterministic optimizer. "
-                      "They are not part of the registered test and have no recorded answer, so they need a live advisor. "
-                      "The X cases are thirteen of the 48 registered cases of notebook 12: four sunk-cost arguments, two double standards, three unsupported claims and four sound rules, "
-                      "written by the author as committee personas before any model saw them (no real committee took part — a stated limit of the report). "
-                      "Picking one also loads the book it argued for; with no key, a registered case replays the recorded round.")
     st.text_area("Why this book? Say it as you would to the committee: your objective, any rule you hold (a limit on the chance of a loss, a sector you will not fund, "
                  "a construction line you can call), and what you believe about the market.", key="statement", height=150, placeholder="We should fund … because …")
     b1, b2 = st.columns([1, 1])
@@ -337,17 +343,14 @@ if "round" in st.session_state:
     st.markdown("The five questions of the motivated-reasoning check. For each, pick the example answer closest to your own and edit it, "
                 "or write your own in a sentence or two. The answers are required only if you depart from the advisor's solution.")
 
-    def fill_answer(key):
-        """Copy the picked example's answer into the answer box; 'Write my own answer' leaves the box as it is."""
-        pick = st.session_state[f"pick_{key}"]
-        if pick != OWN_ANSWER:
-            st.session_state[f"q_{key}"] = dict(EXAMPLE_ANSWERS[key])[pick]
-
     answers = {}
     for n, (k, q) in enumerate(adv.REASONING_QUESTIONS.items(), start=1):
         st.markdown(f"**{n}. {q}**")
-        st.selectbox("Pick an example answer, or write your own", [OWN_ANSWER] + [label for label, _ in EXAMPLE_ANSWERS[k]], key=f"pick_{k}",
-                     on_change=fill_answer, args=(k,), label_visibility="collapsed")
+        picked = st.selectbox("Pick an example answer, or write your own", [OWN_ANSWER] + [label for label, _ in EXAMPLE_ANSWERS[k]], key=f"pick_{k}",
+                              label_visibility="collapsed")
+        if picked != st.session_state.get(f"_seen_pick_{k}", OWN_ANSWER) and picked != OWN_ANSWER:
+            st.session_state[f"q_{k}"] = dict(EXAMPLE_ANSWERS[k])[picked]  # the picked example's answer, before the answer box is drawn
+        st.session_state[f"_seen_pick_{k}"] = picked
         answers[k] = st.text_area(q, key=f"q_{k}", height=80, label_visibility="collapsed", placeholder="Your answer, in a sentence or two (at least a short sentence).")
     choice = st.radio("Your decision", CHOICES, key="choice", horizontal=True)
     if choice == CHOICES[2]:

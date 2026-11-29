@@ -164,7 +164,7 @@ st.caption(md(f"Scored on 2,000 held-out scenarios under the executive's rules a
 
 
 def load_into_decide():
-    st.session_state["start"] = "an empty book"
+    st.session_state["start"] = st.session_state["_seen_start"] = "an empty book"  # both, so Decide keeps the members set below
     st.session_state["members"] = list(ex["first_pick"])
     st.session_state["statement"] = ex["statement"]
     for k in ("round", "decision", "final_members"):
