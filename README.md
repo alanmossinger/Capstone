@@ -9,7 +9,7 @@ Author: **Alan Mössinger**. Supervisor: Laura Danielle Stagnaro. November 2026.
 
 | Deliverable | Where |
 |---|---|
-| **The report** | two PDF editions in [`report/`](report/): the 3,000-word edition, [*Beyond Prediction … 3000 words*](report/Beyond_Prediction_MADS%20CAPSTONE_Alan%20Mossinger_3000_words.pdf) (80 pages with its appendices), and the full narrative edition, [*Beyond Prediction*](report/Beyond_Prediction_MADS%20CAPSTONE_Alan%20Mossinger_Complete.pdf) (87 pages). Each holds the abstract, twelve sections, the statement of work, the appendices and the APA reference list. Everything the report is built from is in this repository: see [*Replicating the report*](#replicating-the-report) |
+| **The report** | one PDF in [`report/`](report/): [*Beyond Prediction*](report/Beyond_Prediction_MADS%20CAPSTONE_Alan%20Mossinger_Complete.pdf) (92 pages). It holds the abstract, twelve sections, the statement of work, the appendices and the APA reference list. Everything the report is built from is in this repository: see [*Replicating the report*](#replicating-the-report) |
 | **The poster** (A1, one page) | [`report/poster_MADS_CAPSTONE_Alan Mossinger.pdf`](report/poster_MADS_CAPSTONE_Alan%20Mossinger.pdf), drawn from the report's numbers |
 | **The code** | thirteen notebooks run in order by `make all`; the `src/` package; the test suite (`make test`) |
 | The dashboard | `make app` — three pages: *Decide*, *A worked example*, *The report's decision* (see below) |
@@ -69,7 +69,7 @@ Each notebook has the same shape: a title cell that says its step in the run ord
 
 **The dashboard** (`make app`, `app/`) reads `results/` only and recomputes no model. *Decide*: the options, your book and your reasons, the advisor's challenge with its five reasoning questions, your result against the advisor's solution. *A worked example*: one executive's recorded round through those steps, for a new reader. *The report's decision*: the recommendation on one screen in seven tabs, the last one the committee's own call. Challenging your own book needs a language-model key from any provider (see *How to run*); the recorded rounds replay without one, and the dashboard says so at the top.
 
-**Tests** (`tests/`, pytest): the audit, the cleaning rules, the features and the truncation proof, the metrics and baselines, the economics identities, the scenarios, the optimizer's constraints, the advisor's grounding and replay, the gym, the ledger's gate, the challenger and the dashboard pages headless. `tests/test_report.py` also compares the numbers in the report and on the poster with `results/report_numbers.csv`; the report is read from its two PDFs in `report/`; the poster test needs the poster's typst source, which is kept by the author, and is skipped on a clone without it.
+**Tests** (`tests/`, pytest): the audit, the cleaning rules, the features and the truncation proof, the metrics and baselines, the economics identities, the scenarios, the optimizer's constraints, the advisor's grounding and replay, the gym, the ledger's gate, the challenger and the dashboard pages headless. `tests/test_report.py` also compares the numbers in the report and on the poster with `results/report_numbers.csv`; the report is read from its PDF in `report/`; the poster test needs the poster's typst source, which is kept by the author, and is skipped on a clone without it.
 
 ## Data
 

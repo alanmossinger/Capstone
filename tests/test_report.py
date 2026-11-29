@@ -78,8 +78,9 @@ def test_every_number_on_the_poster_is_in_report_numbers():
     assert not missing, f"numbers on the poster not in results/report_numbers.csv: {missing}"
 
 
-# The official capstone report is submitted as two PDFs, the only report files in the repository besides the poster:
-# the full narrative edition and the 3,000-word edition. Their text is read from the PDF pages with pdfplumber:
+# The official capstone report is the complete edition, the only report file in the repository besides the poster.
+# The 3,000-word edition is kept by the author outside the repository since 29 Nov 2026 and is checked when present.
+# Their text is read from the PDF pages with pdfplumber:
 # the abstract through the appendices, without the references.
 REPORT_FULL = paths.REPORT / "Beyond_Prediction_MADS CAPSTONE_Alan Mossinger_Complete.pdf"              # the full narrative edition
 REPORT_SHORT = paths.REPORT / "Beyond_Prediction_MADS CAPSTONE_Alan Mossinger_3000_words.pdf"  # the 3,000-word edition
