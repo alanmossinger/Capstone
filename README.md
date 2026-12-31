@@ -162,7 +162,7 @@ prompts/     the advisor's system prompt and every prompt template it is given, 
 data/        raw/ (not committed; the manifest lists it) · interim/ (not committed, rebuilt) · processed/ (small final tables) · README.md
 results/     every number the report cites, written by the notebooks; report_numbers.csv keys them; v8/, v9/, v10/, v2/ the registered records
 figures/     every figure, PNG + SVG; figures/<notebook>/ holds each notebook's exploratory figures; figures/executive/ the report's
-report/      the submitted PDFs: the report in two editions and the poster; the Word files and the poster source are kept by the author
+report/      the submitted PDFs: the complete report and the poster; the Word files and the poster source are kept by the author
 docs/        the course submissions, the mentor exchange, the record of decisions and the reviews the report cites; docs/README.md indexes them
 tests/       pytest
 ```
