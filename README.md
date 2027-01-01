@@ -17,6 +17,12 @@ Author: **Alan Mössinger**. Supervisor: Laura Danielle Stagnaro. November 2026.
 | Mentor feedback and my reply | [`docs/mentor_feedback.md`](docs/mentor_feedback.md) (every item, what changed, where), [`docs/mentor_reply_2026-10-27.md`](docs/mentor_reply_2026-10-27.md) |
 | The record of the work | [`docs/decisions.md`](docs/decisions.md) (133 numbered decisions with reasons), [`docs/registration_ledger.md`](docs/registration_ledger.md) (every pre-registered line, its verdict as first scored, every correction); the index is [`docs/README.md`](docs/README.md) |
 
+### Companion one-pager: AI portfolio management
+
+How the same capital discipline applies to a portfolio of AI ideas in oil and gas: 20 lifecycle stages, six decision gates and one intake. It accompanies the capstone and is not part of the report. Click the image for full size.
+
+[![One-page overview titled Every AI idea is a prospect: an AI portfolio pipeline for oil and gas with 20 lifecycle stages in six phases, each closed by a decision gate](report/AI_Portfolio_Management_Alan_Mossinger.png)](report/AI_Portfolio_Management_Alan_Mossinger.png)
+
 ## The question
 
 Energy companies allocate one capital budget across investments — oil and gas, conventional generation, renewables and storage — that differ in return, market exposure, execution risk and downside. Forecasts and project valuations rank these investments one at a time; they do not show that a set of individually attractive projects can carry a concentrated tail, an unplanned call on liquidity and an exposure to one adverse market. The report asks a narrow, testable question: **does adding uncertainty, portfolio optimization and a governed AI challenge produce a better capital-allocation decision than prediction and ranking alone?** It answers through four questions: are better predictions enough; what happens when projects lose together; what should the company actually fund; and can AI challenge a committee without replacing it.
@@ -162,7 +168,7 @@ prompts/     the advisor's system prompt and every prompt template it is given, 
 data/        raw/ (not committed; the manifest lists it) · interim/ (not committed, rebuilt) · processed/ (small final tables) · README.md
 results/     every number the report cites, written by the notebooks; report_numbers.csv keys them; v8/, v9/, v10/, v2/ the registered records
 figures/     every figure, PNG + SVG; figures/<notebook>/ holds each notebook's exploratory figures; figures/executive/ the report's
-report/      the submitted PDFs: the complete report and the poster; the Word files and the poster source are kept by the author
+report/      the submitted PDFs: the complete report and the poster; the AI portfolio management one-pager (PNG); the Word files and the poster source are kept by the author
 docs/        the course submissions, the mentor exchange, the record of decisions and the reviews the report cites; docs/README.md indexes them
 tests/       pytest
 ```
